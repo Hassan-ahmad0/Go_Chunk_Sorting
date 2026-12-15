@@ -2,7 +2,12 @@
 // Resources used:
 
 package main
-import "sync"
+import (
+	"fmt"
+	"strconv"
+	"strings"
+	"sync"
+)
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
 	StudentName    = "Hassan"
@@ -109,9 +114,22 @@ func ConcurrentSort(nums []int) []int {
 	SortChunks(chunks, SortChunk)
 	return MergeAll(chunks)
 }
+
 // ParseNumbers reads one integer per line from text. Blank lines are
 // skipped. An invalid line returns an error that names its line number. (grade 10)
 func ParseNumbers(text string) ([]int, error) {
-	// TODO
-	return nil, nil
+	var nums []int
+	lines := strings.Split(text, "\n")
+	for i, line := range lines {
+		line = strings.TrimSpace(line)
+		if line == "" {
+			continue
+		}
+		n, err := strconv.Atoi(line)
+		if err != nil {
+			return nil, fmt.Errorf("line %d: invalid integer %q", i+1, line)
+		}
+		nums = append(nums, n)
+	}
+	return nums, nil
 }
