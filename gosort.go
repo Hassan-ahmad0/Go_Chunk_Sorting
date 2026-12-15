@@ -1,13 +1,13 @@
-// Name Surname StudentID
-// Resources used: <every AI tool, website and book you used; details in comments where you used them>
+// Hassan Ahmad 241ADB154
+// Resources used:
 
 package main
 
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
-	StudentName    = "Name"
-	StudentSurname = "Surname"
-	StudentID      = "StudentID"
+	StudentName    = "Hassan"
+	StudentSurname = "Ahmad"
+	StudentID      = "241ADB154"
 )
 
 // Do not import "sort" or "slices" in this file. Sorting of chunks is done by
@@ -16,8 +16,14 @@ const (
 // ChunkCount returns how many chunks n numbers are split into:
 // ceil(sqrt(n)), but never fewer than 4.                              (grade 4)
 func ChunkCount(n int) int {
-	// TODO
-	return 0
+	k := 0
+	for k*k < n {
+		k++
+	}
+	if k < 4 {
+		return 4
+	}
+	return k
 }
 
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
