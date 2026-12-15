@@ -1,13 +1,15 @@
 // Hassan Ahmad 241ADB154
-// Resources used:
+// Resources used:Go standard library docs, Gemini guidance
 
 package main
+
 import (
 	"fmt"
 	"strconv"
 	"strings"
 	"sync"
 )
+
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
 	StudentName    = "Hassan"
@@ -102,7 +104,6 @@ func SortChunks(chunks [][]int, sortFn func([]int)) {
 	}
 	wg.Wait()
 }
-
 
 // ConcurrentSort returns a new sorted slice with the numbers from nums,
 // using ChunkCount, SplitChunks, SortChunks (with SortChunk) and MergeAll.
