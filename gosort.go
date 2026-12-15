@@ -1,6 +1,5 @@
 // Hassan Ahmad 241ADB154
-// Resources used:Go standard library docs, Gemini guidance
-
+// Resources used: Go standard library docs, Gemini (https://share.gemini.google/sF9Y1bg0nB9i)
 package main
 
 import (
